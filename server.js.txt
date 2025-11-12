@@ -1,0 +1,32 @@
+const express = require('express');
+const sqlite3 = require('sqlite3').verbose();
+const app = express();
+app.use(express.json());
+app.use(express.static('.'));
+
+const db = new sqlite3.Database('bookings.db');
+db.run(`CREATE TABLE IF NOT EXISTS bookings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  room TEXT,
+  date TEXT,
+  start TEXT,
+  end TEXT
+)`);
+
+app.post('/api/book', (req, res) => {
+  const {room, date, start, end} = req.body;
+  db.run(`INSERT INTO bookings (room, date, start, end) VALUES (?, ?, ?, ?)`,
+    [room, date, start, end], err => {
+      if (err) res.status(500).send(err);
+      else res.sendStatus(200);
+    });
+});
+
+app.get('/api/bookings', (req, res) => {
+  db.all(`SELECT * FROM bookings ORDER BY date, start`, (err, rows) => {
+    if (err) res.status(500).send(err);
+    else res.json(rows);
+  });
+});
+
+app.listen(3000, () => console.log('שרת פועל בכתובת http://localhost:3000'));

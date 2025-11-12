@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>יומן חדרי פגישות</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>יומן הזמנות חדרי פגישות</h1>
+
+  <form id="bookingForm">
+    <label>בחר חדר:</label>
+    <select id="room" required>
+      <option value="">בחר חדר...</option>
+      <option>חדר 1</option>
+      <option>חדר 2</option>
+      <option>חדר 3</option>
+      <option>חדר 4</option>
+      <option>חדר ישיבות</option>
+    </select>
+
+    <label>תאריך:</label>
+    <input type="date" id="date" required>
+
+    <label>שעת התחלה:</label>
+    <input type="time" id="startTime" required>
+
+    <label>שעת סיום:</label>
+    <input type="time" id="endTime" required>
+
+    <p id="duration"></p>
+
+    <button type="submit">שמור הזמנה</button>
+  </form>
+
+  <h2>הזמנות קיימות</h2>
+  <div id="bookings"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

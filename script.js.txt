@@ -1,0 +1,44 @@
+document.getElementById('bookingForm').addEventListener('input', calcDuration);
+document.getElementById('bookingForm').addEventListener('submit', saveBooking);
+
+function calcDuration() {
+  const start = document.getElementById('startTime').value;
+  const end = document.getElementById('endTime').value;
+  if (start && end) {
+    const diff = (new Date(`2025-01-01T${end}`) - new Date(`2025-01-01T${start}`)) / 3600000;
+    document.getElementById('duration').textContent = diff > 0 ? `משך ההזמנה: ${diff} שעות` : "שעת סיום לא תקינה";
+  }
+}
+
+async function saveBooking(e) {
+  e.preventDefault();
+  const data = {
+    room: document.getElementById('room').value,
+    date: document.getElementById('date').value,
+    start: document.getElementById('startTime').value,
+    end: document.getElementById('endTime').value,
+  };
+  
+  const res = await fetch('/api/book', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  });
+  if (res.ok) {
+    alert('ההזמנה נשמרה בהצלחה!');
+    loadBookings();
+  } else {
+    alert('שגיאה בשמירה');
+  }
+}
+
+async function loadBookings() {
+  const res = await fetch('/api/bookings');
+  const bookings = await res.json();
+  const container = document.getElementById('bookings');
+  container.innerHTML = bookings.map(b => `
+    <div>📅 ${b.date} | 🕒 ${b.start}-${b.end} | 🏠 ${b.room}</div>
+  `).join('');
+}
+
+loadBookings();
